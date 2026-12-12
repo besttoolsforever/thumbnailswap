@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — Change Video Thumbnails in Windows 10/11 | Thumbnail Swap</title>
+  <meta name="description" content="Help center and FAQ for Thumbnail Swap on Windows 10 and 11. Learn how to change video thumbnails in File Explorer, troubleshoot Explorer thumbnail cache, and check supported formats (MP4, MKV, MOV, M4V).">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#420093',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#F7EDFF',
+        'secondary': '#AC3400',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5D1900',
+        'tertiary': '#552400',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBC8',
+        'on-tertiary-container': '#522300',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF9F6',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F6',
+        'surface-dim': '#DBDAD7',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3F0',
+        'surface-container': '#EFEEEB',
+        'surface-container-high': '#EAE8E5',
+        'surface-container-highest': '#E4E2DF',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#E8DFF2',
+        'on-surface-variant': '#4A4453',
+        'outline': '#7B7485',
+        'outline-variant': '#CCC3D6',
+        'inverse-surface': '#1B1C1A',
+        'inverse-on-surface': '#F2F0ED',
+        'inverse-primary': '#D3BBFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+<link rel="icon" href="assets/images/logo.ico" />
+<link rel="canonical" href="https://besttoolsforever.github.io/thumbnailswap/support.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Support — Change Video Thumbnails in Windows 10/11 | Thumbnail Swap" />
+<meta property="og:description" content="Help center and FAQ for Thumbnail Swap on Windows 10 and 11. Learn how to change video thumbnails in File Explorer, troubleshoot Explorer thumbnail cache, and check supported formats." />
+<meta property="og:url" content="https://besttoolsforever.github.io/thumbnailswap/support.html" />
+<meta property="og:image" content="https://besttoolsforever.github.io/thumbnailswap/assets/images/logo.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Support — Change Video Thumbnails in Windows 10/11 | Thumbnail Swap" />
+<meta name="twitter:description" content="Help center and FAQ for Thumbnail Swap on Windows 10 and 11. Learn how to change video thumbnails in File Explorer and troubleshoot Explorer thumbnail cache." />
+<meta name="twitter:image" content="https://besttoolsforever.github.io/thumbnailswap/assets/images/logo.webp" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I change a video thumbnail in Windows 11 File Explorer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click any supported video file in Windows 10 or Windows 11 File Explorer and click Change Thumbnail. Choose a suggested frame, scrub to any timestamp, attach a custom image, or click Hide for a neutral cover, then press Confirm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Thumbnail Swap re-encode or reduce my video quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Thumbnail Swap remuxes only the embedded cover stream locally using FFmpeg without re-encoding your video or audio tracks, preserving 100% of your original quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which video formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supports .mp4, .m4v, .mov (standard H.264/HEVC), and .mkv. Professional uncompressed .mov masters (such as Apple ProRes) do not support embedded cover art without converting to MP4 or MKV first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the 5-video Free Trial work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get full access to every feature with zero quality cuts for up to 5 cover swaps. After 5 swaps, cover replacement locks until you activate a lifetime PRO license via a single one-time payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dealing with unexpected app behavior or Explorer thumbnail cache issues?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A clean re-installation of the Microsoft Store package usually resolves local cache parity, context menu registration, and update synchronization issues."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are PRO lifetime licenses managed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All licensing is securely managed via the Microsoft Store. Your one-time purchase is linked to your Microsoft account and automatically synced across your compatible Windows devices—no subscriptions."
+      }
+    }
+  ]
+}
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zs44ex9z5a");
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-8 h-16 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span data-seasonal-logo class="relative inline-flex shrink-0">
+            <img src="assets/images/logo.webp" alt="Thumbnail Swap logo" class="w-8 h-8 rounded object-contain border border-outline-variant bg-surface-container-lowest p-0.5">
+          </span>
+          <div class="flex items-baseline gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Thumbnail Swap</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-on-surface-variant">by BestToolsForever</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6">
+          <a href="index.html" class="py-5 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+          </a>
+          <a href="support.html" aria-current="page" class="py-5 border-b-2 border-primary font-label text-label-lg text-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Support</span>
+          </a>
+          <a href="legal.html" class="py-5 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Legal</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="index.html#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border border-primary rounded px-4 py-2 font-label transition-colors duration-state-change hover:bg-primary-container hover:border-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Unlock PRO</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-6 md:px-8 py-12 md:py-16 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-primary">Technical Support</span>
+            <a href="index.html" class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Back to Home</span>
+            </a>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Thumbnail Swap Help Center.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Dedicated assistance for our local-first video cover utility. Get back to creating with precision.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="max-w-[1200px] mx-auto px-6 md:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Knowledge Base &amp; Troubleshooting
+            </h2>
+
+            <!-- COMPONENT: accordion-group -->
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border border-outline-variant rounded-md bg-surface-container-lowest divide-y divide-outline-variant">
+              <details class="group p-5" open>
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">How do I change a video thumbnail in Windows 11 File Explorer?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Right-click any supported video file in Windows 10 or Windows 11 File Explorer and click <strong class="text-on-surface font-semibold">Change Thumbnail</strong>. Choose a suggested frame, scrub to any timestamp, attach a custom image, or click <strong class="text-on-surface font-semibold">Hide</strong> for a neutral cover, then press <strong class="text-on-surface font-semibold">Confirm</strong>.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Does Thumbnail Swap re-encode or reduce my video quality?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    No. Thumbnail Swap remuxes only the embedded cover stream locally using FFmpeg without re-encoding your video or audio tracks, preserving 100% of your original quality.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Which video formats are supported?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Supports <code class="font-mono text-on-surface">.mp4</code>, <code class="font-mono text-on-surface">.m4v</code>, <code class="font-mono text-on-surface">.mov</code> (standard H.264/HEVC), and <code class="font-mono text-on-surface">.mkv</code>. Professional uncompressed <code class="font-mono text-on-surface">.mov</code> masters (such as Apple ProRes) do not support embedded cover art without converting to MP4 or MKV first.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">How does the 5-video Free Trial work?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    You get full access to every feature with zero quality cuts for up to 5 cover swaps. After 5 swaps, cover replacement locks until you activate a lifetime PRO license via a single one-time payment.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Dealing with unexpected app behavior or Explorer thumbnail cache issues?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    A clean re-installation of the Microsoft Store package usually resolves local cache parity, context menu registration, and update synchronization issues.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">How are PRO lifetime licenses managed?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    All licensing is securely managed via the Microsoft Store. Your one-time purchase is linked to your Microsoft account and automatically synced across your compatible Windows devices—no subscriptions.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <header class="flex flex-col gap-1">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Report an Issue</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Our engineering team investigates every report. To expedite your request:
+                </p>
+              </header>
+
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Please include a screenshot of the error.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Provide your Windows build and video container format.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Give a detailed description of the problem.</span>
+                </li>
+              </ul>
+
+              <footer class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Contact Channel</span>
+                <a href="mailto:besttoolsforever@outlook.com" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border border-primary rounded px-4 py-2.5 font-label transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">besttoolsforever@outlook.com</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-3">
+          <img src="assets/images/logo_BestToolsForever_Name.svg" alt="BestToolsForever" class="w-48 md:w-64 h-auto object-contain self-start">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Precision-crafted software for fast users.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">© 2026 BESTTOOLSFOREVER.</p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-6">
+          <a href="index.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Home</a>
+          <a href="support.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Support</a>
+          <a href="legal.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Legal</a>
+          <a href="https://github.com/besttoolsforever" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <script src="assets/seasonal.js" defer></script>
+</body></html>
