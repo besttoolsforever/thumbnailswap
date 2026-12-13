@@ -268,12 +268,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="p-4 bg-surface-container/40 flex-1 flex flex-col items-center justify-center gap-3.5">
                   <!-- Messy Downloads Folder Grid (4 items) -->
                   <div class="w-full grid grid-cols-2 gap-2.5">
-                    <!-- Clutter Item 1: Photo -->
-                    <div class="bg-surface-container-lowest border border-outline-variant rounded p-2 opacity-85">
-                      <div class="aspect-video w-full rounded-sm bg-sky-50 border border-sky-200 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-sky-600 text-[22px]" aria-hidden="true">image</span>
+                    <!-- Clutter Item 1: Photo (keeps same name; swaps visual preview to edited cover when Custom Cover is clicked) -->
+                    <div id="explorer-custom-photo-card" class="bg-surface-container-lowest border border-outline-variant rounded p-2 opacity-85 transition-all duration-200">
+                      <div class="relative aspect-video w-full rounded-sm bg-sky-50 border border-sky-200 flex items-center justify-center overflow-hidden">
+                        <span id="explorer-custom-photo-icon" class="material-symbols-outlined text-sky-600 text-[22px]" aria-hidden="true">image</span>
+                        <img id="explorer-custom-photo-img" src="assets/images/demo/thumbnail_edited_in_your_favorite_software.jpg" alt="Custom edited cover in Downloads" class="hidden w-full h-full object-cover">
+                        <span id="explorer-custom-photo-badge" class="hidden absolute top-1 right-1 bg-[#2563eb] text-white font-mono text-[9px] font-bold px-1.5 py-0.5 rounded-sm animate-pulse">Select</span>
                       </div>
-                      <div class="mt-1.5 font-body text-[11px] text-on-surface-variant truncate">vacation_photo.jpg</div>
+                      <div id="explorer-custom-photo-name" title="ai_generated_image.jpg" class="mt-1.5 font-body text-[11px] text-on-surface-variant truncate">ai_generated_image.jpg</div>
                     </div>
 
                     <!-- Clutter Item 2: News PDF -->
@@ -419,50 +421,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="p-3.5 sm:p-4 flex flex-col gap-3 flex-1">
                 <!-- Header Row: LED Counter | Filename | About + Settings -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div id="sim-led-display" class="bg-[#0b1220] border border-slate-700 rounded px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-[#22c55e] shadow-inner tabular-nums">
-                    FREE 05
+                  <div id="sim-led-display" class="inline-flex items-center gap-1.5 bg-[#1e1b4b] border border-[#6d28d9] rounded px-2.5 py-1 font-mono text-xs font-bold tracking-wider shadow-inner tabular-nums">
+                    <span class="text-[#c4b5fd] text-[10px]">FREE</span>
+                    <span id="sim-led-digits" class="text-white">05</span>
                   </div>
                   <div id="sim-filename" class="font-mono text-xs font-semibold truncate">
                     sample_video.mp4
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button id="sim-btn-about" type="button" class="sim-soft-btn px-2 py-1 rounded text-[11px] font-medium border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-                      About
+                    <button id="sim-btn-about" type="button" class="sim-soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition-colors">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">info</span>
+                      <span>About</span>
                     </button>
-                    <button id="sim-btn-settings" type="button" class="sim-soft-btn px-2 py-1 rounded text-[11px] font-medium border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-                      Settings
+                    <button id="sim-btn-settings" type="button" class="sim-soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition-colors">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">settings</span>
+                      <span>Settings</span>
                     </button>
                   </div>
                 </div>
 
                 <!-- 3x2 Frame Grid with External < and > Arrows -->
-                <div class="flex items-center gap-2">
+                <div id="sim-grid-wrap" class="flex items-center gap-2">
                   <button id="sim-prev-page" type="button" aria-label="Previous 6 suggested frames" class="sim-arrow-btn w-7 h-20 rounded border border-slate-300 bg-white hover:bg-slate-100 flex items-center justify-center text-sm font-bold shrink-0 transition-colors">
                     &lt;
                   </button>
                   <div id="sim-grid" class="grid grid-cols-3 gap-2 flex-1">
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_1.webp" alt="Suggested frame 1" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:00.80</span>
                     </button>
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_2.webp" alt="Suggested frame 2" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:02.20</span>
                     </button>
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_3.webp" alt="Suggested frame 3" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:03.80</span>
                     </button>
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_4.webp" alt="Suggested frame 4" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:05.40</span>
                     </button>
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_5.webp" alt="Suggested frame 5" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:07.00</span>
                     </button>
                     <button type="button" class="sim-frame-tile group relative rounded border-2 border-slate-300 overflow-hidden bg-slate-900 aspect-video focus:outline-none">
                       <img src="assets/images/demo/thumb_6.webp" alt="Suggested frame 6" class="w-full h-full object-cover">
+                      <span class="sim-selected-badge hidden absolute top-1 right-1 bg-[#5b21b6] text-white font-sans text-[9px] font-bold px-1.5 py-0.5 rounded-sm shadow">&#10003; SELECTED</span>
                       <span class="sim-tile-time absolute bottom-1 right-1 bg-black/75 text-white font-mono text-[10px] px-1 rounded-sm tabular-nums">00:08.60</span>
                     </button>
                   </div>
@@ -471,23 +482,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </button>
                 </div>
 
-                <!-- Action Bar: Attach, Reset, Hide, Export + active label -->
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button id="sim-btn-attach" type="button" title="Choose an image from your computer..." class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">
-                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">attach_file</span>
-                    <span>Attach</span>
+                <!-- Action Bar: Custom Cover, Reset, Hide Preview, Export Frame + active label -->
+                <div id="sim-action-row" class="flex flex-wrap items-center gap-1.5">
+                  <button id="sim-btn-attach" type="button" title="Choose an image from your computer..." class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2563eb] text-white border border-[#1d4ed8] hover:bg-[#1d4ed8] transition-colors">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">upload</span>
+                    <span>Custom Cover</span>
                   </button>
-                  <button id="sim-btn-reset" type="button" title="Reset to original (remove custom cover)" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">
+                  <button id="sim-btn-reset" type="button" title="Reset to original (remove custom cover)" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors">
                     <span class="material-symbols-outlined text-[14px]" aria-hidden="true">restart_alt</span>
                     <span>Reset</span>
                   </button>
-                  <button id="sim-btn-hide" type="button" title="Hide Preview (apply neutral cover or preset image)" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition-colors">
+                  <button id="sim-btn-hide" type="button" title="Hide Preview (apply neutral cover or preset image)" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition-colors">
                     <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility_off</span>
-                    <span>Hide</span>
+                    <span>Hide Preview</span>
                   </button>
-                  <button id="sim-btn-export" type="button" title="Export selected frame at native resolution" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                  <button id="sim-btn-export" type="button" title="Export selected frame at native resolution" class="sim-action-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-[#4c1d95] text-white border border-[#420093] hover:bg-[#5b21b6] transition-colors">
                     <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
-                    <span>Export</span>
+                    <span>Export Frame</span>
                   </button>
                   <span id="sim-active-label" class="ml-auto font-mono text-[11px] text-slate-500 truncate">cover_bad.webp</span>
                 </div>
@@ -502,12 +513,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
 
                 <!-- Central Preview Frame -->
-                <div class="rounded border border-slate-300 bg-slate-950 aspect-video max-h-44 w-full mx-auto overflow-hidden relative flex items-center justify-center">
+                <div id="sim-preview-wrap" class="rounded border border-slate-300 bg-slate-950 aspect-video max-h-44 w-full mx-auto overflow-hidden relative flex items-center justify-center transition-all duration-200">
                   <img id="sim-preview-img" src="assets/images/demo/cover_bad.webp" alt="Selected cover preview" class="w-full h-full object-contain">
                   <div id="sim-preview-hide-box" class="hidden absolute inset-0 bg-[#1e293b] flex flex-col items-center justify-center gap-1 text-slate-200">
                     <span class="material-symbols-outlined text-[24px]" aria-hidden="true">visibility_off</span>
                     <span class="font-mono text-xs">Hide Preview (#1e293b)</span>
                   </div>
+                  <button id="sim-btn-expand" type="button" title="Expand preview (keep timeline visible)" aria-label="Expand preview" class="absolute top-1.5 right-1.5 z-10 px-1.5 py-0.5 rounded bg-[#1e1b4b]/90 hover:bg-[#5b21b6] text-white text-xs font-bold shadow transition-colors">
+                    &#x26F6;
+                  </button>
                 </div>
 
                 <!-- Status Feedback Line -->
@@ -517,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <!-- Footer: Exclusively Confirm & Cancel -->
                 <div class="pt-1 flex items-center justify-end gap-2 mt-auto">
-                  <button id="sim-btn-confirm" type="button" class="px-5 py-1.5 rounded bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold shadow-sm transition-colors">
+                  <button id="sim-btn-confirm" type="button" class="px-5 py-1.5 rounded bg-[#5b21b6] hover:bg-[#4c1d95] text-white text-xs font-semibold shadow-sm transition-colors">
                     Confirm
                   </button>
                   <button id="sim-btn-cancel" type="button" class="sim-soft-btn px-4 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition-colors">
@@ -748,7 +762,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">high_quality</span>
               </header>
               <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
-                Export any selected frame at full native video resolution in PNG or JPG for external editing, or click <strong class="text-on-surface font-semibold">Reset</strong> to cleanly strip an existing embedded cover.
+                Thumbnail Swap does not edit or generate images or videos—instead, it acts as a fast workflow bridge: pick any frame directly from the video, export a native-resolution PNG or JPG frame to edit in your preferred design tool, attach your finished artwork via <strong class="text-on-surface font-semibold">Custom Cover</strong>, or click <strong class="text-on-surface font-semibold">Reset</strong> to cleanly strip an embedded cover.
               </p>
             </article>
 
@@ -862,7 +876,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Creators &amp; Video Editors</h3>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
-                Embed custom cover art or export lossless PNG/JPG frames at native resolution without opening a heavy video editor.
+                Export any native-resolution PNG/JPG frame to edit externally, then embed your finished cover art in one click—no built-in photo or video editing bloat.
               </p>
             </article>
 
@@ -976,7 +990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1200px] mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex flex-col gap-3">
           <img src="assets/images/logo_BestToolsForever_Name.svg" alt="BestToolsForever" class="w-48 md:w-64 h-auto object-contain self-start">
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Precision-crafted software for fast users.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Precision-crafted for fast users.</p>
           <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">© 2026 BESTTOOLSFOREVER.</p>
         </div>
 
@@ -999,6 +1013,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btnLight = document.getElementById('sim-theme-light');
       const btnDark = document.getElementById('sim-theme-dark');
       const ledDisplay = document.getElementById('sim-led-display');
+      const ledDigits = document.getElementById('sim-led-digits');
       const tiles = document.querySelectorAll('.sim-frame-tile');
       const prevPageBtn = document.getElementById('sim-prev-page');
       const nextPageBtn = document.getElementById('sim-next-page');
@@ -1056,8 +1071,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateLed() {
-        ledDisplay.textContent = 'FREE ' + swapsLeft.toString().padStart(2, '0');
-        ledDisplay.style.color = swapsLeft > 0 ? '#22c55e' : '#f59e0b';
+        const digits = swapsLeft.toString().padStart(2, '0');
+        const color = swapsLeft > 1 ? '#ffffff' : (swapsLeft === 1 ? '#fbbf24' : '#f87171');
+        if (ledDigits) {
+          ledDigits.textContent = digits;
+          ledDigits.style.color = color;
+        } else {
+          ledDisplay.textContent = 'FREE ' + digits;
+          ledDisplay.style.color = color;
+        }
       }
 
       function showStatus(msg, isWarn) {
@@ -1072,8 +1094,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function clearTileBorders() {
         tiles.forEach((t) => {
-          t.classList.remove('border-blue-600', 'ring-2', 'ring-blue-400');
+          t.classList.remove('border-[#5b21b6]', 'ring-2', 'ring-[#7c3aed]/40');
           t.classList.add('border-slate-300');
+          const b = t.querySelector('.sim-selected-badge');
+          if (b) b.classList.add('hidden');
         });
       }
 
@@ -1103,10 +1127,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const item = pages[currentPage][idx];
           clearTileBorders();
           tile.classList.remove('border-slate-300');
-          tile.classList.add('border-blue-600', 'ring-2', 'ring-blue-400');
+          tile.classList.add('border-[#5b21b6]', 'ring-2', 'ring-[#7c3aed]/40');
+          const b = tile.querySelector('.sim-selected-badge');
+          if (b) b.classList.remove('hidden');
           setPreviewImage(item.src, item.name, item.sec);
           statusBanner.classList.add('hidden');
         });
+      });
+
+      const gridWrap = document.getElementById('sim-grid-wrap');
+      const actionRow = document.getElementById('sim-action-row');
+      const previewWrap = document.getElementById('sim-preview-wrap');
+      const expandBtn = document.getElementById('sim-btn-expand');
+      let previewExpanded = false;
+
+      expandBtn.addEventListener('click', () => {
+        previewExpanded = !previewExpanded;
+        if (previewExpanded) {
+          gridWrap.classList.add('hidden');
+          actionRow.classList.add('hidden');
+          previewWrap.classList.remove('max-h-44');
+          previewWrap.classList.add('max-h-96');
+          expandBtn.innerHTML = '&#x2715;';
+        } else {
+          gridWrap.classList.remove('hidden');
+          actionRow.classList.remove('hidden');
+          previewWrap.classList.remove('max-h-96');
+          previewWrap.classList.add('max-h-44');
+          expandBtn.innerHTML = '&#x26F6;';
+        }
       });
 
       prevPageBtn.addEventListener('click', () => {
@@ -1131,10 +1180,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setPreviewImage(closest.src, 'scrub_' + sec.toFixed(2) + 's.jpg', sec);
       });
 
+      const customPhotoCard = document.getElementById('explorer-custom-photo-card');
+      const customPhotoIcon = document.getElementById('explorer-custom-photo-icon');
+      const customPhotoImg = document.getElementById('explorer-custom-photo-img');
+      const customPhotoName = document.getElementById('explorer-custom-photo-name');
+      const customPhotoBadge = document.getElementById('explorer-custom-photo-badge');
+      let customPickActive = false;
+
+      function resetCustomPhotoCard() {
+        customPickActive = false;
+        if (!customPhotoCard) return;
+        customPhotoCard.classList.remove('border-2', 'border-[#2563eb]', 'ring-2', 'ring-[#2563eb]/30', 'cursor-pointer', 'opacity-100');
+        customPhotoCard.classList.add('border', 'border-outline-variant', 'opacity-85');
+        if (customPhotoIcon) customPhotoIcon.classList.remove('hidden');
+        if (customPhotoImg) customPhotoImg.classList.add('hidden');
+        if (customPhotoBadge) customPhotoBadge.classList.add('hidden');
+        if (customPhotoName) {
+          customPhotoName.classList.remove('font-semibold', 'text-[#2563eb]');
+        }
+      }
+
+      if (customPhotoCard) {
+        customPhotoCard.addEventListener('click', () => {
+          if (!customPickActive) return;
+          customPickActive = false;
+          customPhotoCard.classList.remove('ring-2', 'ring-[#2563eb]/30', 'cursor-pointer');
+          if (customPhotoBadge) customPhotoBadge.classList.add('hidden');
+          clearTileBorders();
+          setPreviewImage('assets/images/demo/thumbnail_edited_in_your_favorite_software.jpg', 'ai_generated_image.jpg', 5.40);
+          showStatus('Attached ai_generated_image.jpg — press Confirm to embed.', false);
+        });
+      }
+
       document.getElementById('sim-btn-attach').addEventListener('click', () => {
-        clearTileBorders();
-        setPreviewImage('assets/images/demo/thumb_4.webp', 'custom_cover.png', 5.40);
-        showStatus('Custom cover image attached — press Confirm to embed.', false);
+        customPickActive = true;
+        if (customPhotoCard) {
+          customPhotoCard.classList.remove('border', 'border-outline-variant', 'opacity-85');
+          customPhotoCard.classList.add('border-2', 'border-[#2563eb]', 'ring-2', 'ring-[#2563eb]/30', 'cursor-pointer', 'opacity-100');
+        }
+        if (customPhotoIcon) customPhotoIcon.classList.add('hidden');
+        if (customPhotoImg) customPhotoImg.classList.remove('hidden');
+        if (customPhotoBadge) customPhotoBadge.classList.remove('hidden');
+        if (customPhotoName) {
+          customPhotoName.classList.add('font-semibold', 'text-[#2563eb]');
+        }
+        showStatus('Click ai_generated_image.jpg in Downloads on the left to attach it.', false);
       });
 
       document.getElementById('sim-btn-hide').addEventListener('click', () => {
@@ -1160,6 +1250,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         explorerThumb.src = 'assets/images/demo/cover_bad.webp';
         explorerBadge.textContent = 'Bad cover';
         explorerBadge.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
+        resetCustomPhotoCard();
         showStatus('Demo reset to original cover (cover_bad.webp) and FREE 05.', false);
       });
 
@@ -1175,6 +1266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function closeSuccessDialog() {
         successModal.classList.add('hidden');
         idleOverlay.classList.remove('hidden');
+        resetCustomPhotoCard();
       }
 
       document.getElementById('sim-success-ok').addEventListener('click', closeSuccessDialog);

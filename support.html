@@ -132,6 +132,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     },
     {
       "@type": "Question",
+      "name": "Does Thumbnail Swap edit videos or generate custom cover images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Thumbnail Swap is a lightweight utility focused on applying video covers in Windows File Explorer with zero friction—it does not edit photos or videos, nor does it generate artwork. The Custom Cover feature lets you attach any ready-made JPG or PNG image created or obtained elsewhere (such as Photoshop, Canva, Figma, or an AI tool). You can also set any frame from your video as the cover, or use Export Frame to save a native-resolution frame for external editing before attaching it back."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Does Thumbnail Swap re-encode or reduce my video quality?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -261,6 +269,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <details class="group p-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Does Thumbnail Swap edit videos or generate custom cover images?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-3">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    No. Thumbnail Swap is a lightweight utility focused on applying video covers in Windows File Explorer with zero friction—it does not edit photos or videos, nor does it generate artwork. The <strong class="text-on-surface font-semibold">Custom Cover</strong> feature lets you attach any ready-made <code class="font-mono text-on-surface">.jpg</code> or <code class="font-mono text-on-surface">.png</code> image created or obtained elsewhere (such as Photoshop, Canva, Figma, or an AI tool). You can also set any frame from your video as the cover, or use <strong class="text-on-surface font-semibold">Export Frame</strong> to save a native-resolution frame for external editing before attaching it back.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
                   <span data-design-text-token="title-md">Does Thumbnail Swap re-encode or reduce my video quality?</span>
                   <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
@@ -364,7 +384,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1200px] mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex flex-col gap-3">
           <img src="assets/images/logo_BestToolsForever_Name.svg" alt="BestToolsForever" class="w-48 md:w-64 h-auto object-contain self-start">
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Precision-crafted software for fast users.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Precision-crafted for fast users.</p>
           <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">© 2026 BESTTOOLSFOREVER.</p>
         </div>
 
